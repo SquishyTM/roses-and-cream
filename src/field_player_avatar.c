@@ -1571,9 +1571,6 @@ u16 GetRivalAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
 
 u16 GetPlayerAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
 {
-    if (FlagGet(FLAG_ROSE_PLAYABLE_MON))
-        return OBJ_EVENT_GFX_SPECIES(MEW);
-
     return sPlayerAvatarGfxIds[state][gender];
 }
 
