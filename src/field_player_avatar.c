@@ -1561,35 +1561,6 @@ void StopPlayerAvatar(void)
     }
 }
 
-static u16 GetPlayableMonAvatarGfxId(void)
-{
-    struct Pokemon *mon;
-    enum Species species;
-    u16 gfxId;
-
-    if (gPartiesCount[B_TRAINER_PLAYER] == 0)
-        return 0;
-
-    mon = &gParties[B_TRAINER_PLAYER][0];
-
-    if (GetMonData(mon, MON_DATA_IS_EGG))
-        return 0;
-
-    species = GetMonData(mon, MON_DATA_SPECIES);
-    if (species == SPECIES_NONE || species >= NUM_SPECIES)
-        return 0;
-
-    gfxId = OBJ_EVENT_MON | species;
-
-    if (IsMonShiny(mon))
-        gfxId |= OBJ_EVENT_MON_SHINY;
-
-    if (GetMonGender(mon) == MON_FEMALE)
-        gfxId |= OBJ_EVENT_MON_FEMALE;
-
-    return gfxId;
-}
-
 u16 GetRivalAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
 {
     if (IS_FRLG)
@@ -1601,11 +1572,7 @@ u16 GetRivalAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
 u16 GetPlayerAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
 {
     if (FlagGet(FLAG_ROSE_PLAYABLE_MON))
-    {
-        u16 gfxId = GetPlayableMonAvatarGfxId();
-        if (gfxId != 0)
-            return gfxId;
-    }
+        return OBJ_EVENT_GFX_SPECIES(MEW);
 
     return sPlayerAvatarGfxIds[state][gender];
 }
