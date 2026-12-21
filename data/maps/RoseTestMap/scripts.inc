@@ -8,7 +8,7 @@ RoseTestMap_OnTransition::
 	setflag FLAG_ROSE_PLAYABLE_MON
 	setflag FLAG_SYS_POKEMON_GET
 	setflag FLAG_SYS_B_DASH
-	givemon SPECIES_MEW, 10
+	givemon SPECIES_MEOWSTIC_F, 10
 RoseTestMap_OnTransition_End::
 	end
 
